@@ -5,12 +5,13 @@ import { ChartPane } from "./ChartPane";
 import { TraderChart } from "./TraderChart";
 import { ageLabel, compactUsd, formatBrt, formatBrtClock, pct, px, signClass, usd } from "./format";
 import { Button } from "./ui/button";
+import { RealAccountPage, RealBanner } from "./RealAccount";
 
-type Page = "mesa" | "sinais" | "mercado" | "noticias" | "risco" | "copia" | "relatorios";
+type Page = "mesa" | "real" | "sinais" | "mercado" | "noticias" | "risco" | "copia" | "relatorios";
 
 export function App() {
   const state = useDesk();
-  const [page, setPage] = useState<Page>("mesa");
+  const [page, setPage] = useState<Page>(() => (window.location.hash === "#real" ? "real" : "mesa"));
   const [layout, setLayout] = useState<DeskLayout | null>(null);
   const [symbol, setSymbol] = useState("BTCUSDT");
   const [interval, setInterval] = useState<Interval>("5m");
@@ -50,7 +51,7 @@ export function App() {
       <header className="top">
         <div className="brand">
           <strong>ROGÉRIO</strong>
-          <span>simulação · sem ordem real</span>
+          <span>{page === "real" ? "conta real Coinbase · só leitura" : "mesa simulada · sem ordem real"}</span>
         </div>
         <button className={`play ${state.autoTrade ? "on" : "off"}`} onClick={() => void togglePlay()}>
           {state.autoTrade ? "PAUSE" : "PLAY"}
@@ -58,7 +59,8 @@ export function App() {
         <nav className="nav">
           {(
             [
-              ["mesa", "Mesa"],
+              ["mesa", "Mesa (simulada)"],
+              ["real", "Conta real Coinbase"],
               ["sinais", "Sinais"],
               ["mercado", "Mercado"],
               ["noticias", "Notícias"],
@@ -82,6 +84,7 @@ export function App() {
       {(page === "mesa" || clean) && (
         <>
           <div className="strip">
+            <RealBanner onOpen={() => { setPage("real"); setLayout("desk"); }} />
             {state.tickers.map((item) => (
               <button key={item.symbol} className={`symbol-btn ${item.symbol === symbol ? "on" : ""} ${item.stale ? "stale" : ""}`} onClick={() => setSymbol(item.symbol)}>
                 <b>{item.symbol.replace("USDT", "")}</b>
@@ -289,6 +292,7 @@ function Secondary({ page, state, symbol }: { page: Page; state: DashboardState;
   if (page === "noticias") return <News state={state} />;
   if (page === "risco") return <Risk state={state} />;
   if (page === "copia") return <CopyPanel state={state} />;
+  if (page === "real") return <RealAccountPage />;
   return <Reports />;
 }
 

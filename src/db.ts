@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { DEFAULT_SETTINGS } from "./domain/risk.js";
+import { emptyRealAccount, type RealAccountStore } from "./domain/realAccount.js";
 import type {
   ActivityLine,
   ActivityTag,
@@ -287,6 +288,20 @@ export class DeskDb {
 
   saveSettings(settings: RiskSettings): void {
     this.setRaw("settings", JSON.stringify(settings));
+  }
+
+  getRealAccount(): RealAccountStore {
+    const raw = this.getRaw("real_account");
+    if (!raw) return emptyRealAccount();
+    try {
+      return { ...emptyRealAccount(), ...(JSON.parse(raw) as Partial<RealAccountStore>) };
+    } catch {
+      return emptyRealAccount();
+    }
+  }
+
+  saveRealAccount(store: RealAccountStore): void {
+    this.setRaw("real_account", JSON.stringify(store));
   }
 
   getLayout(): DeskLayout {

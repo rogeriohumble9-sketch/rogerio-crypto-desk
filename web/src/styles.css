@@ -311,3 +311,29 @@ th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line
   .agent { min-width: 220px; scroll-snap-align: start; }
 }
 .copy-cards article.blocked .suspended { display: block; color: #ff9d9d; margin-top: 2px; }
+
+/* Conta real Coinbase */
+.real-chip { border-color: rgba(61, 220, 151, 0.45) !important; flex: 0 0 auto; }
+.real-warn { margin: 0; padding: 8px 10px; border: 1px solid rgba(224, 163, 106, 0.4); border-radius: 12px; }
+.real-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 10px; }
+.real-h { margin: 0 0 8px; font-size: 14px; }
+.real-chart { position: relative; height: 240px; }
+.real-chart svg { width: 100%; height: 200px; display: block; }
+.real-chart.empty { display: grid; place-items: center; color: var(--muted); height: 120px; text-align: center; }
+.real-axis { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); padding-top: 6px; }
+.table-wrap { overflow-x: auto; }
+.table-wrap table { min-width: 460px; }
+th.r, td.r { text-align: right; }
+@media (max-width: 980px) {
+  .real-top { grid-template-columns: 1fr 1fr; }
+  .real-total { grid-column: 1 / -1; }
+  .shell.subpage { grid-template-rows: auto auto; }
+}
+@media (max-width: 520px) {
+  .real-top { grid-template-columns: 1fr; }
+  .real-chart { height: 200px; }
+  .real-chart svg { height: 160px; }
+  .hero { font-size: 26px; }
+  .real-axis span:nth-child(2) { display: none; }
+}
+.table-wrap.assets table { min-width: 0; }

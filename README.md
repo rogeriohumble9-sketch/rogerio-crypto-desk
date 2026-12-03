@@ -140,3 +140,25 @@ Abra a URL `https://…` que o túnel mostrar, uma vez, como `https://…/?token
 ## O que a mesa não faz
 
 Não há cadastro, senha, chave de API, saque, carteira nem endpoint autenticado de corretora. Os sinais e o P&L são simulação. Um número que a mesa não conseguiu ler aparece como dado indisponível, não como estimativa.
+
+## Conta real Coinbase (somente exibição)
+
+A aba **Conta real Coinbase** (`/#real`) mostra o saldo real, o histórico e as operações da conta do Rogério na Coinbase. A mesa **não tem acesso à Coinbase**: nunca guarde chave ou credencial dela aqui. Uma rotina externa lê a conta e publica um snapshot:
+
+`POST /api/real-account` com `Authorization: Bearer <DESK_ACCESS_TOKEN>` e corpo JSON:
+
+```json
+{
+  "asOf": "2026-12-02T22:55:00-03:00",
+  "source": "Conector Coinbase",
+  "baseUsd": 60.58,
+  "assets": [
+    { "symbol": "USDC", "qty": 45.102905, "priceUsd": 1 },
+    { "symbol": "XRP", "qty": 16.599359, "priceUsd": 0.9324 }
+  ],
+  "history": [{ "t": "2026-12-02T22:55:00-03:00", "totalUsd": 60.58 }],
+  "operations": [{ "id": "ordem-1", "t": "2026-12-03T00:40:00-03:00", "pair": "XRP-USDC", "side": "BUY", "qty": 10, "priceUsd": 0.93, "feeUsd": 0.01, "pnlUsd": null, "status": "executada", "note": "" }]
+}
+```
+
+`history` e `operations` são opcionais e fundidos por horário/`id`. O total é calculado no servidor. `GET /api/real-account` (com o acesso da mesa) devolve o estado e os P&L do dia e acumulado. O banco fica em `/tmp` no plano grátis do Render e some em reinício; por isso a rotina reenvia o histórico inteiro a cada publicação (`publicar_conta_real.py`). Sem `DESK_ACCESS_TOKEN` no serviço, a publicação fica desativada (403).

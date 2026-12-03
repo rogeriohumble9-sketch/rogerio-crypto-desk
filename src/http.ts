@@ -18,6 +18,7 @@ import {
   requestIsHttps,
 } from "./access.js";
 import type { DeskDb } from "./db.js";
+import { applyPayload, buildRealView, parsePayload } from "./domain/realAccount.js";
 
 export interface HttpApp {
   port: number;
@@ -54,7 +55,9 @@ export async function listenHttp(opts: {
     try {
       const url = new URL(req.url ?? "/", "http://127.0.0.1");
       if (req.method === "GET" && url.pathname === "/health") return json(res, 200, buildHealth(opts.sources));
+      if (req.method === "POST" && url.pathname === "/api/real-account") return publishRealAccount(req, res);
       if (!allow(req, res, url)) return;
+      if (req.method === "GET" && url.pathname === "/api/real-account") return json(res, 200, buildRealView(opts.db.getRealAccount()));
       if (req.method === "GET" && url.pathname === "/api/state") return json(res, 200, buildState(opts.sources));
       if (req.method === "GET" && url.pathname === "/api/stream") return stream(req, res);
       if (req.method === "GET" && url.pathname === "/api/klines") return klines(res, url);
@@ -125,6 +128,30 @@ export async function listenHttp(opts: {
       res.end("<!doctype html><meta charset=\"utf-8\"><title>Mesa</title><p>Acesso negado. Abra o endereço uma vez com ?token= e a senha de acesso.</p>");
     }
     return false;
+  }
+
+  /**
+   * A rotina publica o snapshot da conta real (Coinbase) aqui. Autenticação por
+   * "Authorization: Bearer <token>" (o mesmo token de acesso da mesa). A mesa
+   * nunca recebe nem guarda chave da Coinbase: só números já lidos pela rotina.
+   */
+  async function publishRealAccount(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
+    if (!gateHash) return json(res, 403, { error: "publicação desativada: o serviço não tem token de acesso configurado." });
+    const header = req.headers.authorization ?? "";
+    const bearer = /^Bearer\s+(.+)$/i.exec(header)?.[1]?.trim() ?? null;
+    if (!queryTokenMatchesHash(bearer, gateHash)) return json(res, 401, { error: "acesso negado" });
+    let body: Record<string, unknown>;
+    try {
+      body = await readBody(req, 400_000);
+    } catch (error) {
+      return json(res, 400, { error: error instanceof Error ? error.message : "JSON inválido." });
+    }
+    const parsed = parsePayload(body, Date.now());
+    if (!parsed.ok) return json(res, 400, { error: parsed.error });
+    const next = applyPayload(opts.db.getRealAccount(), parsed.value, Date.now());
+    opts.db.saveRealAccount(next);
+    const view = buildRealView(next);
+    json(res, 200, { ok: true, totalUsd: view.snapshot?.totalUsd, points: next.history.length, operations: next.operations.length });
   }
 
   function stream(req: http.IncomingMessage, res: http.ServerResponse): void {
@@ -311,13 +338,13 @@ function json(res: http.ServerResponse, status: number, body: unknown): void {
   res.end(JSON.stringify(body));
 }
 
-async function readBody(req: http.IncomingMessage): Promise<Record<string, unknown>> {
+async function readBody(req: http.IncomingMessage, limit = 100_000): Promise<Record<string, unknown>> {
   const chunks: Buffer[] = [];
   let size = 0;
   for await (const chunk of req) {
     const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
     size += buf.length;
-    if (size > 100_000) throw new Error("Corpo grande demais.");
+    if (size > limit) throw new Error("Corpo grande demais.");
     chunks.push(buf);
   }
   if (!chunks.length) return {};
