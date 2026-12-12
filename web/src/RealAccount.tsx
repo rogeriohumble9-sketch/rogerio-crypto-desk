@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { RealAccountView } from "../../src/domain/realAccount";
 import { formatBrt, pct, px, signClass, usd } from "./format";
+import { FotSection } from "./FotAccount";
 
 /** Lê o snapshot publicado pela rotina. A mesa não fala com a Coinbase. */
 function useReal(): { data: RealAccountView | null; error: boolean } {
@@ -180,6 +181,7 @@ export function RealAccountPage() {
           <p className="sub">Depósitos e saques mudam o saldo e não são lucro: a base é ajustada pela rotina quando isso acontecer. Isto não é garantia de resultado.</p>
         </>
       )}
+      <FotSection />
     </div>
   );
 }

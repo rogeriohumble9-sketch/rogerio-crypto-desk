@@ -3,6 +3,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { DEFAULT_SETTINGS } from "./domain/risk.js";
 import { emptyRealAccount, type RealAccountStore } from "./domain/realAccount.js";
+import { emptyFotAccount, type FotStore } from "./domain/fotAccount.js";
 import type {
   ActivityLine,
   ActivityTag,
@@ -302,6 +303,20 @@ export class DeskDb {
 
   saveRealAccount(store: RealAccountStore): void {
     this.setRaw("real_account", JSON.stringify(store));
+  }
+
+  getFotAccount(): FotStore {
+    const raw = this.getRaw("fot_account");
+    if (!raw) return emptyFotAccount();
+    try {
+      return { ...emptyFotAccount(), ...(JSON.parse(raw) as Partial<FotStore>) };
+    } catch {
+      return emptyFotAccount();
+    }
+  }
+
+  saveFotAccount(store: FotStore): void {
+    this.setRaw("fot_account", JSON.stringify(store));
   }
 
   getLayout(): DeskLayout {
