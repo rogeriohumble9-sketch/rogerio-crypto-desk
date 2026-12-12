@@ -69,6 +69,7 @@ button { cursor: pointer; }
   border-radius: 999px;
   padding: 6px 10px;
 }
+.nav .nav-link { color: var(--amber); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; text-decoration: none; }
 .nav button.on, .tf button.on, .mode button.on { color: var(--text); border-color: var(--line); background: rgba(255,255,255,0.04); }
 
 .play {

@@ -309,7 +309,7 @@ export async function listenHttp(opts: {
 
   function staticFile(res: http.ServerResponse, pathname: string): void {
     const root = path.resolve(opts.publicDir);
-    const requested = pathname === "/" ? "/index.html" : pathname;
+    const requested = pathname === "/" ? "/index.html" : pathname === "/sala" || pathname === "/sala/" ? "/sala.html" : pathname;
     const target = path.resolve(root, `.${requested}`);
     if (!target.startsWith(root)) return json(res, 403, { error: "Caminho recusado." });
     const file = fs.existsSync(target) && fs.statSync(target).isFile() ? target : path.join(root, "index.html");

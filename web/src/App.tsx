@@ -74,6 +74,7 @@ export function App() {
             </button>
           ))}
           <button onClick={() => void toggleClean()}>{clean ? "Mesa completa" : "Modo limpo"}</button>
+          <a className="nav-link" href="/sala">Sala de trade ao vivo</a>
         </nav>
         <div className="clock">
           <div className="mono">{formatBrtClock(state.now)}</div>
