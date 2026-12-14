@@ -127,6 +127,10 @@ table.ops td.r,table.ops th.r{text-align:right}
 .cap-foot{margin-top:8px;font-size:11px;color:#a8988a;line-height:1.4}
 .opcards{display:none}
 @media (max-width:720px){.cap-ops .tblwrap{display:none}.opcards{display:flex;flex-direction:column;gap:6px}.opcard{background:rgba(255,255,255,.035);border:1px solid rgba(255,220,160,.14);border-radius:8px;padding:6px 8px;font-size:12px;line-height:1.45}.opcard .l1{display:flex;justify-content:space-between;gap:6px}.opcard .l2{color:#d9c6b0}}
+.desk.agent{border-color:rgba(140,200,255,.45)}
+.plate .agent-role{font-size:11px;color:#bfe0ff;font-weight:600;line-height:1.25}
+.fot-age{font-size:11px;color:#cfe9da;margin-top:3px}
+.fot-stale{font-size:13px;color:#ffd27a;font-weight:600;margin-top:6px}
 .fot-mini{margin-top:6px;font-size:12px;color:#d9c6b0}
 @media (max-width:720px){
  .capital{padding:8px}
@@ -629,6 +633,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden){pol
   }).join("")+'</div>';
   return h+'</div>';
  }
+ function ageTxt(ms){var s=Math.floor(ms/1000);if(s<60)return "atualizado há "+s+" s";var m=Math.floor(s/60);if(m<60)return "atualizado há "+m+" min";var hh=Math.floor(m/60);if(hh<48)return "atualizado há "+hh+" h";return "atualizado há "+Math.floor(hh/24)+" dias"}
  function fotHas(){return fot&&fot.asOf!=null&&fot.account}
  function fotMini(){
   if(!fotHas())return '<div class="fot-mini">FOTmarkets (MT5 1545579): sem dados agora.</div>';
@@ -663,15 +668,18 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden){pol
    return;
   }
   var a=fot.account, tr=fot.trades||[];
+  var age=Math.max(0,Date.now()-fot.asOf), stale=age>5*60*1000;
+  h+='<div class="fot-age mono">'+ageTxt(age)+' · dados de '+brt(fot.asOf,true)+'</div>';
+  if(stale)h+='<div class="fot-stale">sem dados recentes</div>';
   h+='<div class="fot-kv"><div><small>Saldo</small><b class="mono">'+usd(a.balance)+'</b></div><div><small>Patrimônio</small><b class="mono">'+usd(a.equity)+'</b></div></div>';
   if(a.credit)h+='<div class="ln">Crédito: '+usd(a.credit)+'</div>';
   var open=tr.filter(function(t){return t.status==="aberta"});
   h+='<h3>Posições abertas ('+open.length+')</h3>';
   if(!open.length)h+='<div class="ln">Nenhuma posição aberta.</div>';
   else{
-   h+='<div class="tblwrap"><table class="ops"><thead><tr><th>Ativo</th><th>Lado</th><th class="r">Vol.</th><th class="r">Entrada</th><th class="r">SL</th><th class="r">TP</th><th class="r">P&L aberto</th><th>Origem</th></tr></thead><tbody>';
+   h+='<div class="tblwrap"><table class="ops"><thead><tr><th>Ativo</th><th>Lado</th><th class="r">Vol.</th><th class="r">Entrada</th><th class="r">SL</th><th class="r">TP</th><th class="r">Atual</th><th class="r">P&L aberto</th><th>Origem</th></tr></thead><tbody>';
    open.forEach(function(t){
-    h+='<tr><td>'+esc(t.symbol)+'</td><td class="'+(t.side==="BUY"?"up":"down")+'">'+(t.side==="BUY"?"Compra":"Venda")+'</td><td class="r mono">'+qty(t.volume)+'</td><td class="r mono">'+price(t.openPrice)+'</td><td class="r mono">'+(t.sl?price(t.sl):"—")+'</td><td class="r mono">'+(t.tp?price(t.tp):"—")+'</td><td class="r mono '+cls(t.pnlUsd)+'">'+(t.pnlUsd!=null?susd(t.pnlUsd):"—")+'</td><td>'+(t.origin==="robo"?"robô":"manual")+'</td></tr>';
+    h+='<tr><td>'+esc(t.symbol)+'</td><td class="'+(t.side==="BUY"?"up":"down")+'">'+(t.side==="BUY"?"Compra":"Venda")+'</td><td class="r mono">'+qty(t.volume)+'</td><td class="r mono">'+price(t.openPrice)+'</td><td class="r mono">'+(t.sl?price(t.sl):"—")+'</td><td class="r mono">'+(t.tp?price(t.tp):"—")+'</td><td class="r mono">'+(t.priceCurrent!=null?price(t.priceCurrent):"—")+'</td><td class="r mono '+cls(t.pnlUsd)+'">'+(t.pnlUsd!=null?susd(t.pnlUsd):"—")+'</td><td>'+(t.origin==="robo"?"robô":"manual")+'</td></tr>';
    });
    h+='</tbody></table></div>';
   }
@@ -693,8 +701,32 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden){pol
   getJson("/api/real-account").then(function(j){real=j;realErr=false;renderCapital()}).catch(function(){realErr=true;renderCapital()});
   getJson("/api/fot-account").then(function(j){fot=j;fotErr=false;renderCapital()}).catch(function(){fotErr=true;renderCapital()});
  }
+
+ /* ---------- time de agentes do Rogerio (mesas ilustrativas renomeadas) ---------- */
+ var TEAM=[
+  {i:1,name:"Josué",role:"Scanner de mercado"},
+  {i:2,name:"Israel",role:"Baleias on-chain"},
+  {i:6,name:"Davi",role:"Notícias"},
+  {i:5,name:"Mateus",role:"Sinais"},
+  {i:9,name:"Daniel",role:"Risco"}
+ ];
+ TEAM.forEach(function(m){
+  var d=desks[m.i]; if(!d||d.fot)return;
+  d.box.classList.add("agent");
+  var t=TRADERS[m.i];
+  var who=d.box.querySelector(".plate .who em");
+  if(who)who.textContent=m.name+" · "+t.city+" · "+t.country;
+  var plate=d.box.querySelector(".plate");
+  if(plate){var r=document.createElement("div");r.className="agent-role";r.textContent=m.role;plate.insertBefore(r,plate.querySelector(".q"));}
+  var svg=d.box.querySelector("svg.scene");
+  if(svg)svg.setAttribute("aria-label",m.name+", "+m.role+", mesa ilustrativa ("+t.country+") com preço ao vivo de "+d.a.label);
+  var bars=$(d.uid+"bars"); if(bars){var tt=bars.parentNode.querySelector("text"); if(tt)tt.textContent=m.name.slice(0,6).toUpperCase();}
+ });
  setupFotDesk();
  loadCapital();
+ function loadFot(){getJson("/api/fot-account").then(function(j){fot=j;fotErr=false;renderCapital()}).catch(function(){fotErr=true;renderCapital()})}
+ setInterval(loadFot,15000);
+ setInterval(function(){if(fotHas())renderFot()},1000);
  setInterval(loadCapital,45000);
  setInterval(function(){if(real)renderCapital()},5000);
  document.addEventListener("visibilitychange",function(){if(!document.hidden)loadCapital()});
