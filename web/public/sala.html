@@ -172,9 +172,9 @@ table.ops td.r,table.ops th.r{text-align:right}
       </div>
     </div>
     <div class="capital" id="capital">
-      <section class="cap-board" aria-label="Meu capital real">
+      <section class="cap-board" aria-label="Capital real do Rogerio">
         <div class="cap-head">
-          <h2>💰 Meu capital (real)</h2>
+          <h2>💰 Capital real do Rogerio</h2>
           <span class="tag-real">CONTA REAL · COINBASE</span>
         </div>
         <div id="cap-body"><div class="cap-note">carregando dados da conta real…</div></div>
@@ -186,7 +186,7 @@ table.ops td.r,table.ops th.r{text-align:right}
     </div>
   </div>
 
-  <p class="foot"><b>Traders ilustrativos</b> · preços reais ao vivo (fonte: Coinbase Exchange, API pública, sem chave). Os desenhos são só ilustração: <b>não são operações nem resultado do Rogério</b> (a única exceção é a mesa “Robô FOT (forex)”, que mostra a conta real FOTmarkets quando há dados publicados). O quadro <b>“Meu capital (real)”</b> mostra a conta real da Coinbase. Ouro = PAXG (token lastreado em ouro, cotado em US$). Se a fonte falhar, aparece “sem dados”.</p>
+  <p class="foot"><b>Traders ilustrativos</b> · preços reais ao vivo (fonte: Coinbase Exchange, API pública, sem chave). Os desenhos são só ilustração: <b>não são operações nem resultado do Rogério</b> (a única exceção é a mesa “Robô FOT (forex)”, que mostra a conta real FOTmarkets quando há dados publicados). O quadro <b>“Capital real do Rogerio”</b> mostra a conta real da Coinbase. Ouro = PAXG (token lastreado em ouro, cotado em US$). Se a fonte falhar, aparece “sem dados”.</p>
 </div>
 
 <script>
@@ -615,7 +615,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden){pol
  }
  function opsHtml(ops){
   ops=(ops||[]).slice().sort(function(a,b){return b.t-a.t}).slice(0,10);
-  var h='<div class="cap-ops"><h3>Últimas operações reais (Coinbase)</h3>';
+  var h='<div class="cap-ops"><h3>Últimas operações reais do Rogerio (Coinbase)</h3>';
   if(!ops.length)return h+'<div class="cap-note">Nenhuma operação registrada.</div></div>';
   h+='<div class="tblwrap"><table class="ops"><thead><tr><th>Data/hora</th><th>Par</th><th>Lado</th><th class="r">Quantidade</th><th class="r">Preço (US$)</th><th class="r">Taxa</th><th class="r">Resultado</th><th>Obs.</th></tr></thead><tbody>';
   ops.forEach(function(o){
@@ -657,7 +657,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden){pol
  }
  function renderFot(){
   var el=$("fot-desk"); if(!el)return;
-  var h='<div class="fot-title">🤖 Robô FOT (forex) · seu capital real <span class="tag-real">CONTA REAL FOT</span></div>';
+  var h='<div class="fot-title">🤖 Rogerio · Robô FOT (forex) · capital real <span class="tag-real">CONTA REAL FOT</span></div>';
   if(!fotHas()){
    el.innerHTML=h+'<div class="fot-empty">sem dados agora</div><div class="ln">Conta FOTmarkets MT5 1545579, operada pelo robô FOT_TrendEA. Os números aparecem aqui quando a leitura da conta for publicada.</div>';
    return;
