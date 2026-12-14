@@ -20,6 +20,10 @@ export interface FotTrade {
   status: "aberta" | "fechada";
   origin: "robo" | "manual";
   note: string;
+  /** opcionais (aditivos): stop, alvo e preço atual da posição */
+  sl?: number | null;
+  tp?: number | null;
+  priceCurrent?: number | null;
 }
 
 export interface FotAccountInfo {
@@ -77,6 +81,7 @@ export function parseFotPayload(body: Record<string, unknown>, now: number): Par
       id, symbol, side: side as "BUY" | "SELL", volume, openedAt, openPrice, closedAt,
       closePrice: finite(item.closePrice), pnlUsd: finite(item.pnlUsd),
       status: status as "aberta" | "fechada", origin: origin as "robo" | "manual", note: text(item.note, 200),
+      sl: finite(item.sl), tp: finite(item.tp), priceCurrent: finite(item.priceCurrent),
     });
   }
   const acc = (body.account ?? {}) as Record<string, unknown>;

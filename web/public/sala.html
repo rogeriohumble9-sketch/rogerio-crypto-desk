@@ -101,6 +101,54 @@ header.top h1{font-size:19px;margin:0;font-weight:600;letter-spacing:.2px;flex:1
 .flash-pill.up{animation:flp .8s}
 @media (prefers-reduced-motion:reduce){.hand,.key,.cursor,.scan,.steam,.head,.twinkle,.cloud,.tape{animation:none}}
 
+
+/* MEU CAPITAL (real) */
+.capital{position:relative;padding:12px;background:linear-gradient(#3a2136,#2c1830);border-top:4px solid #2a1822;border-bottom:4px solid #2a1822}
+.cap-board{background:#0d1210;border:6px solid #5a3b26;border-radius:10px;padding:12px 14px;box-shadow:inset 0 0 26px rgba(61,220,151,.12),0 4px 14px rgba(0,0,0,.5)}
+.cap-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.cap-head h2{margin:0;font-size:18px;font-weight:600;color:#ffe2a8;letter-spacing:.3px;flex:1;min-width:200px}
+.tag-real{font-size:11px;font-weight:600;letter-spacing:.6px;color:#0d1210;background:#3ddc97;border-radius:4px;padding:3px 7px}
+.cap-grid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:8px}
+.cap-cell{background:rgba(255,255,255,.035);border:1px solid rgba(255,220,160,.16);border-radius:8px;padding:8px 10px;min-width:0}
+.cap-cell small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.cap-big{font-size:34px;font-weight:600;line-height:1.1;color:#eafff3;letter-spacing:.5px}
+.cap-sub{font-size:13px;color:#cfe9da;margin-top:2px}
+.cap-val{font-size:20px;font-weight:600}
+.cap-note{font-size:11px;color:#a8988a;margin-top:2px;line-height:1.3}
+.cap-assets{font-size:12px;color:#d9c6b0;margin-top:6px}
+.cap-pos{margin-top:8px;font-size:13px;background:rgba(255,255,255,.035);border:1px solid rgba(255,220,160,.16);border-radius:8px;padding:8px 10px}
+.cap-ops{margin-top:8px}
+.cap-ops h3,.fot-desk h3{margin:6px 0 4px;font-size:13px;font-weight:600;color:#ffd9a8}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.ops{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+table.ops th{text-align:left;font-weight:500;color:#b9a58f;border-bottom:1px solid rgba(255,220,160,.2);padding:4px 6px}
+table.ops td{padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.06)}
+table.ops td.r,table.ops th.r{text-align:right}
+.cap-foot{margin-top:8px;font-size:11px;color:#a8988a;line-height:1.4}
+.opcards{display:none}
+@media (max-width:720px){.cap-ops .tblwrap{display:none}.opcards{display:flex;flex-direction:column;gap:6px}.opcard{background:rgba(255,255,255,.035);border:1px solid rgba(255,220,160,.14);border-radius:8px;padding:6px 8px;font-size:12px;line-height:1.45}.opcard .l1{display:flex;justify-content:space-between;gap:6px}.opcard .l2{color:#d9c6b0}}
+.fot-mini{margin-top:6px;font-size:12px;color:#d9c6b0}
+@media (max-width:720px){
+ .capital{padding:8px}
+ .cap-board{padding:10px;border-width:4px}
+ .cap-grid{grid-template-columns:1fr 1fr}
+ .cap-grid .cap-cell:first-child{grid-column:1 / -1}
+ .cap-big{font-size:30px}
+ .cap-head h2{font-size:16px}
+}
+/* mesa do Robô FOT */
+.desk.fot{border-color:rgba(61,220,151,.55);background:rgba(10,30,22,.35);grid-column:span 2}
+.fot-desk{padding:4px 4px 2px}
+.fot-title{font-size:13px;font-weight:600;color:#b9ffd9;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fot-title .tag-real{font-size:10px;padding:2px 5px}
+.fot-kv{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
+.fot-kv div{background:rgba(0,0,0,.3);border-radius:6px;padding:4px 6px}
+.fot-kv small{display:block;font-size:10px;color:var(--muted)}
+.fot-kv b{font-size:15px;font-weight:600}
+.fot-desk .ln{font-size:11px;color:#e6d3bd;margin-top:4px;line-height:1.35}
+.fot-desk table.ops{font-size:11px}
+.fot-empty{font-size:14px;color:#ffd9a8;margin-top:8px}
+
 .foot{margin:12px 2px 0;font-size:12px;color:var(--muted);line-height:1.5}
 .foot b{color:#ffd9a8}
 </style>
@@ -123,13 +171,22 @@ header.top h1{font-size:19px;margin:0;font-weight:600;letter-spacing:.2px;flex:1
         <div class="led">Faixa de cotações: preços reais (Coinbase Exchange). Variação = últimos 60 min.</div>
       </div>
     </div>
+    <div class="capital" id="capital">
+      <section class="cap-board" aria-label="Meu capital real">
+        <div class="cap-head">
+          <h2>💰 Meu capital (real)</h2>
+          <span class="tag-real">CONTA REAL · COINBASE</span>
+        </div>
+        <div id="cap-body"><div class="cap-note">carregando dados da conta real…</div></div>
+      </section>
+    </div>
     <div class="floor">
       <div class="grid" id="grid"></div>
       <div class="beams"></div><div class="sunset"></div>
     </div>
   </div>
 
-  <p class="foot"><b>Traders ilustrativos</b> · preços reais ao vivo (fonte: Coinbase Exchange, API pública, sem chave). Os desenhos são só ilustração: <b>não são operações nem resultado do Rogério</b>. Ouro = PAXG (token lastreado em ouro, cotado em US$). Se a fonte falhar, aparece “sem dados”.</p>
+  <p class="foot"><b>Traders ilustrativos</b> · preços reais ao vivo (fonte: Coinbase Exchange, API pública, sem chave). Os desenhos são só ilustração: <b>não são operações nem resultado do Rogério</b> (a única exceção é a mesa “Robô FOT (forex)”, que mostra a conta real FOTmarkets quando há dados publicados). O quadro <b>“Meu capital (real)”</b> mostra a conta real da Coinbase. Ouro = PAXG (token lastreado em ouro, cotado em US$). Se a fonte falhar, aparece “sem dados”.</p>
 </div>
 
 <script>
@@ -152,7 +209,7 @@ var ASSETS={
  "PAXG-USD":{label:"Ouro (PAXG)",cur:"$",dec:2,pids:["PAXG-USD"]},
  "EURUSD":{label:"EUR/USD*",cur:"",dec:4,pids:["BTC-USD","BTC-EUR"],derived:true}
 };
-var PRODUCTS=["BTC-USD","ETH-USD","XRP-USD","SOL-USD","ADA-USD","DOGE-USD","LTC-USD","BTC-GBP","PAXG-USD","BTC-EUR"];
+var PRODUCTS=["USDC-BRL","BTC-USD","ETH-USD","XRP-USD","SOL-USD","ADA-USD","DOGE-USD","LTC-USD","BTC-GBP","PAXG-USD","BTC-EUR"];
 
 /* ---------- traders (ilustrativos) ---------- */
 var TRADERS=[
@@ -393,6 +450,7 @@ function $(id){return document.getElementById(id)}
 function render(){
  var now=Date.now(), fresh=(now-lastOk)<25000;
  desks.forEach(function(d){
+  if(d.fot)return;
   var key=d.key,a=d.a;
   var pts=assetSeries(key),last=assetLast(key);
   var px=$(d.uid+"px"),pp=$(d.uid+"pp"),cc=$(d.uid+"cc"),ch=$(d.uid+"ch"),line=$(d.uid+"line"),area=$(d.uid+"area"),dot=$(d.uid+"dot");
@@ -477,6 +535,171 @@ setInterval(loadHistory,5*60*1000);
 setInterval(function(){render();renderStatus()},1000);
 setInterval(function(){renderTape();renderAssets()},2000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden){pollTickers();if(!ws||ws.readyState>1)connectWs()}});
+
+/* ---------- Meu capital (real) + Robô FOT ---------- */
+(function(){
+ var TZ="America/Sao_Paulo";
+ var real=null, fot=null, realErr=false, fotErr=false, fotDesk=null;
+ function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function usd(v,d){if(v==null||!isFinite(v))return "—";d=d==null?2:d;var a=Math.abs(v);return (v<0?"−":"")+"US$ "+a.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})}
+ function susd(v,d){if(v==null||!isFinite(v))return "—";return (v>0?"+":"")+usd(v,d)}
+ function brl(v){return "R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
+ function pct(v){if(v==null||!isFinite(v))return "";return " ("+(v>0?"+":v<0?"−":"")+fmt(Math.abs(v),2)+"%)"}
+ function cls(v){return v==null||!isFinite(v)?"":v>0?"up":v<0?"down":""}
+ function brt(ms,withYear){
+  if(ms==null)return "—";
+  var o={timeZone:TZ,day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false};
+  if(withYear)o.year="numeric";
+  return new Intl.DateTimeFormat("pt-BR",o).format(new Date(ms)).replace(",","")+" BRT";
+ }
+ function dayKey(ms){return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms))}
+ function qty(v){if(v==null)return "—";return v.toLocaleString("pt-BR",{maximumFractionDigits:8})}
+ function price(v){if(v==null)return "—";var d=v>=1000?2:v>=1?4:6;return v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:d})}
+ function side(s){return s==="BUY"?"Compra":s==="SELL"?"Venda":esc(s)}
+
+ /* marcação ao vivo com os preços já carregados na página */
+ function liveUsdPrice(sym,snapPrice){
+  if(sym==="USD"||sym==="USDC"||sym==="USDT")return {p:1,live:true};
+  if(sym==="BRL"){var r=D["USDC-BRL"]&&D["USDC-BRL"].last;return r>0?{p:1/r,live:true}:{p:snapPrice,live:false}}
+  var d=D[sym+"-USD"]||D[sym+"-USDC"];
+  if(d&&d.last>0)return {p:d.last,live:true};
+  return {p:snapPrice,live:false};
+ }
+ function markValue(snap){
+  var total=0,anyLive=false,rows=[];
+  (snap.assets||[]).forEach(function(a){
+   var lp=liveUsdPrice(a.symbol,a.priceUsd);
+   var v=a.qty*lp.p; total+=v; if(lp.live&&a.symbol!=="USD"&&a.symbol!=="USDC")anyLive=true;
+   rows.push({symbol:a.symbol,qty:a.qty,valueUsd:v,live:lp.live});
+  });
+  return {total:total,anyLive:anyLive,rows:rows};
+ }
+ function dayStart(view,snapMs){
+  var today=dayKey(Date.now());
+  if(dayKey(snapMs)===today&&view.dayStartUsd!=null)return {v:view.dayStartUsd,label:""};
+  /* virou o dia depois do último snapshot: o último ponto antes de hoje vira a base do dia */
+  var h=(view.history||[]).filter(function(p){return dayKey(p.t)<today});
+  if(h.length)return {v:h[h.length-1].totalUsd,label:""};
+  return {v:view.baseUsd,label:""};
+ }
+
+ function renderCapital(){
+  var box=$("cap-body"); if(!box)return;
+  if(!real){box.innerHTML='<div class="cap-note">'+(realErr?"Sem dados da conta real agora (não foi possível ler /api/real-account).":"carregando dados da conta real…")+'</div>';renderFot();return}
+  var snap=real.snapshot;
+  if(!snap){box.innerHTML='<div class="cap-note">Nenhum saldo da conta real publicado ainda.</div>'+opsHtml(real.operations)+fotMini();renderFot();return}
+  var m=markValue(snap);
+  var total=m.total;
+  var ds=dayStart(real,snap.asOf);
+  var dayPnl=ds.v!=null?total-ds.v:null, dayPct=ds.v>0?dayPnl/ds.v*100:null;
+  var totPnl=real.baseUsd>0?total-real.baseUsd:null, totPct=real.baseUsd>0?totPnl/real.baseUsd*100:null;
+  var realized=0,nClosed=0,wins=0;
+  (real.operations||[]).forEach(function(o){if(o.side==="SELL"&&o.pnlUsd!=null){realized+=o.pnlUsd;nClosed++;if(o.pnlUsd>0)wins++}});
+  var rate=D["USDC-BRL"]&&D["USDC-BRL"].last;
+  var positions=m.rows.filter(function(r){return ["USD","USDC","USDT","BRL"].indexOf(r.symbol)<0&&r.qty>0});
+  var h='<div class="cap-grid">'+
+   '<div class="cap-cell"><small>Saldo total (conta real Coinbase)</small><div class="cap-big mono">'+usd(total)+'</div>'+
+    '<div class="cap-sub mono">'+(rate>0?"≈ "+brl(total*rate)+" <span class=\"cap-note\">(USDC-BRL "+fmt(rate,4)+")</span>":"valor em R$ indisponível agora")+'</div>'+
+    '<div class="cap-assets mono">'+m.rows.map(function(r){return esc(r.symbol)+" "+qty(r.qty)}).join(" + ")+(m.anyLive?" · marcado a mercado com preço ao vivo":"")+'</div></div>'+
+   '<div class="cap-cell"><small>Resultado do dia (desde o último saldo de ontem'+(ds.v!=null?", "+usd(ds.v):"")+')</small><div class="cap-val mono '+cls(dayPnl)+'">'+susd(dayPnl)+pct(dayPct)+'</div></div>'+
+   '<div class="cap-cell"><small>Resultado total vs base de '+usd(real.baseUsd)+' (02/12)</small><div class="cap-val mono '+cls(totPnl)+'">'+susd(totPnl)+pct(totPct)+'</div>'+
+    '<div class="cap-note">Inclui saídas de saldo sem operação (06–07/12, ~US$ 44,66 saíram da conta sem trade).</div></div>'+
+   '</div>';
+  h+='<div class="cap-pos"><b>Posição aberta:</b> '+(positions.length?positions.map(function(r){return esc(r.symbol)+" "+qty(r.qty)+" (≈ "+usd(r.valueUsd)+")"}).join(" · "):"nenhuma — conta sem posição em cripto agora")+'</div>';
+  h+='<div class="cap-note" style="margin-top:4px">Resultado realizado das operações fechadas registradas: <span class="mono '+cls(realized)+'">'+susd(realized,4)+'</span> ('+nClosed+' fechada'+(nClosed===1?"":"s")+', '+wins+' no lucro).</div>';
+  h+=opsHtml(real.operations);
+  h+='<div class="cap-foot">Dados da <b>conta real Coinbase</b> publicados em '+brt(snap.asOf,true)+' (fonte: '+esc(snap.source||"Conector Coinbase")+'). Atualiza a cada 45 s; o valor em R$ e a marcação usam preços ao vivo da Coinbase. Horários em horário de Brasília.</div>';
+  h+=fotMini();
+  box.innerHTML=h;
+  renderFot();
+ }
+ function opsHtml(ops){
+  ops=(ops||[]).slice().sort(function(a,b){return b.t-a.t}).slice(0,10);
+  var h='<div class="cap-ops"><h3>Últimas operações reais (Coinbase)</h3>';
+  if(!ops.length)return h+'<div class="cap-note">Nenhuma operação registrada.</div></div>';
+  h+='<div class="tblwrap"><table class="ops"><thead><tr><th>Data/hora</th><th>Par</th><th>Lado</th><th class="r">Quantidade</th><th class="r">Preço (US$)</th><th class="r">Taxa</th><th class="r">Resultado</th><th>Obs.</th></tr></thead><tbody>';
+  ops.forEach(function(o){
+   h+='<tr><td class="mono">'+brt(o.t)+'</td><td>'+esc(o.pair)+'</td><td class="'+(o.side==="BUY"?"up":"down")+'">'+side(o.side)+'</td><td class="r mono">'+qty(o.qty)+'</td><td class="r mono">'+price(o.priceUsd)+'</td><td class="r mono">'+(o.feeUsd!=null?usd(o.feeUsd,4):"—")+'</td><td class="r mono '+cls(o.pnlUsd)+'">'+(o.pnlUsd!=null?susd(o.pnlUsd,4):"—")+'</td><td>'+esc(o.status||"")+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="opcards">'+ops.map(function(o){
+   return '<div class="opcard"><div class="l1"><span class="mono">'+brt(o.t)+'</span><span class="'+(o.side==="BUY"?"up":"down")+'"><b>'+side(o.side)+'</b> '+esc(o.pair)+'</span></div>'+
+    '<div class="l2 mono">Qtd '+qty(o.qty)+' · Preço US$ '+price(o.priceUsd)+' · Taxa '+(o.feeUsd!=null?usd(o.feeUsd,4):"—")+'</div>'+
+    '<div class="l2">Resultado: <span class="mono '+cls(o.pnlUsd)+'">'+(o.pnlUsd!=null?susd(o.pnlUsd,4):"—")+'</span> · '+esc(o.status||"")+'</div></div>';
+  }).join("")+'</div>';
+  return h+'</div>';
+ }
+ function fotHas(){return fot&&fot.asOf!=null&&fot.account}
+ function fotMini(){
+  if(!fotHas())return '<div class="fot-mini">FOTmarkets (MT5 1545579): sem dados agora.</div>';
+  var a=fot.account;
+  return '<div class="fot-mini">FOTmarkets (MT5 '+esc(a.login||1545579)+'): saldo '+usd(a.balance)+' · patrimônio '+usd(a.equity)+' · dados de '+brt(fot.asOf,true)+' (detalhes na mesa “Robô FOT (forex)”).</div>';
+ }
+
+ /* mesa do Robô FOT: substitui a mesa ilustrativa do Brasil */
+ function setupFotDesk(){
+  var d=desks[0]; if(!d)return;
+  fotDesk=d; d.fot=true;
+  d.box.classList.add("fot");
+  var plate=d.box.querySelector(".plate");
+  if(plate){plate.className="plate fot-desk";plate.id="fot-desk"}
+  /* tela do monitor desta mesa: rótulo FOT em vez de cotação ilustrativa */
+  var svg=d.box.querySelector("svg.scene"),a0=d.a.label;
+  if(svg){
+   svg.setAttribute("aria-label","Mesa do Robô FOT (forex), conta real FOTmarkets do Rogério");
+   var ts=svg.querySelectorAll("text");
+   ts.forEach(function(t){ if(/\(1h\)|▲|▼/.test(t.textContent)) t.textContent=""; });
+   ts.forEach(function(t){ if(t.textContent===a0) t.textContent="FOT · forex"; });
+   var px=$(d.uid+"px"); if(px){px.textContent="conta real";px.setAttribute("font-size","10");}
+   var bars=$(d.uid+"bars"); if(bars){var tt=bars.parentNode.querySelector("text"); if(tt)tt.textContent="MT5";}
+  }
+  renderFot();
+ }
+ function renderFot(){
+  var el=$("fot-desk"); if(!el)return;
+  var h='<div class="fot-title">🤖 Robô FOT (forex) · seu capital real <span class="tag-real">CONTA REAL FOT</span></div>';
+  if(!fotHas()){
+   el.innerHTML=h+'<div class="fot-empty">sem dados agora</div><div class="ln">Conta FOTmarkets MT5 1545579, operada pelo robô FOT_TrendEA. Os números aparecem aqui quando a leitura da conta for publicada.</div>';
+   return;
+  }
+  var a=fot.account, tr=fot.trades||[];
+  h+='<div class="fot-kv"><div><small>Saldo</small><b class="mono">'+usd(a.balance)+'</b></div><div><small>Patrimônio</small><b class="mono">'+usd(a.equity)+'</b></div></div>';
+  if(a.credit)h+='<div class="ln">Crédito: '+usd(a.credit)+'</div>';
+  var open=tr.filter(function(t){return t.status==="aberta"});
+  h+='<h3>Posições abertas ('+open.length+')</h3>';
+  if(!open.length)h+='<div class="ln">Nenhuma posição aberta.</div>';
+  else{
+   h+='<div class="tblwrap"><table class="ops"><thead><tr><th>Ativo</th><th>Lado</th><th class="r">Vol.</th><th class="r">Entrada</th><th class="r">SL</th><th class="r">TP</th><th class="r">P&L aberto</th><th>Origem</th></tr></thead><tbody>';
+   open.forEach(function(t){
+    h+='<tr><td>'+esc(t.symbol)+'</td><td class="'+(t.side==="BUY"?"up":"down")+'">'+(t.side==="BUY"?"Compra":"Venda")+'</td><td class="r mono">'+qty(t.volume)+'</td><td class="r mono">'+price(t.openPrice)+'</td><td class="r mono">'+(t.sl?price(t.sl):"—")+'</td><td class="r mono">'+(t.tp?price(t.tp):"—")+'</td><td class="r mono '+cls(t.pnlUsd)+'">'+(t.pnlUsd!=null?susd(t.pnlUsd):"—")+'</td><td>'+(t.origin==="robo"?"robô":"manual")+'</td></tr>';
+   });
+   h+='</tbody></table></div>';
+  }
+  var closed=tr.filter(function(t){return t.status==="fechada"}).sort(function(a,b){return (b.closedAt||b.openedAt)-(a.closedAt||a.openedAt)}).slice(0,8);
+  h+='<h3>Últimas operações fechadas</h3>';
+  if(!closed.length)h+='<div class="ln">Nenhuma operação fechada nos dados publicados.</div>';
+  else{
+   h+='<div class="tblwrap"><table class="ops"><thead><tr><th>Fechada em</th><th>Ativo</th><th>Lado</th><th class="r">Vol.</th><th class="r">Entrada</th><th class="r">Saída</th><th class="r">Resultado</th><th>Origem</th></tr></thead><tbody>';
+   closed.forEach(function(t){
+    h+='<tr><td class="mono">'+brt(t.closedAt||t.openedAt)+'</td><td>'+esc(t.symbol)+'</td><td class="'+(t.side==="BUY"?"up":"down")+'">'+(t.side==="BUY"?"Compra":"Venda")+'</td><td class="r mono">'+qty(t.volume)+'</td><td class="r mono">'+price(t.openPrice)+'</td><td class="r mono">'+price(t.closePrice)+'</td><td class="r mono '+cls(t.pnlUsd)+'">'+(t.pnlUsd!=null?susd(t.pnlUsd):"—")+'</td><td>'+(t.origin==="robo"?"robô":"manual")+'</td></tr>';
+   });
+   h+='</tbody></table></div>';
+  }
+  h+='<div class="ln">Conta real FOTmarkets MT5 '+esc(a.login||1545579)+' · dados de '+brt(fot.asOf,true)+' · “robô” = FOT_TrendEA, “manual” = operações suas. Somente leitura.</div>';
+  el.innerHTML=h;
+ }
+ function getJson(u){return fetch(u,{credentials:"same-origin",cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+ function loadCapital(){
+  getJson("/api/real-account").then(function(j){real=j;realErr=false;renderCapital()}).catch(function(){realErr=true;renderCapital()});
+  getJson("/api/fot-account").then(function(j){fot=j;fotErr=false;renderCapital()}).catch(function(){fotErr=true;renderCapital()});
+ }
+ setupFotDesk();
+ loadCapital();
+ setInterval(loadCapital,45000);
+ setInterval(function(){if(real)renderCapital()},5000);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)loadCapital()});
+})();
+
 window.__sala={D:D,desks:desks};
 })();
 </script>
