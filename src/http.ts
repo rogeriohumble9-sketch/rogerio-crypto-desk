@@ -20,6 +20,7 @@ import {
 import type { DeskDb } from "./db.js";
 import { applyPayload, buildRealView, parsePayload } from "./domain/realAccount.js";
 import { parseFotPayload } from "./domain/fotAccount.js";
+import { addFotSignal, parseFotSignal } from "./domain/fotSignal.js";
 
 export interface HttpApp {
   port: number;
@@ -58,9 +59,12 @@ export async function listenHttp(opts: {
       if (req.method === "GET" && url.pathname === "/health") return json(res, 200, buildHealth(opts.sources));
       if (req.method === "POST" && url.pathname === "/api/real-account") return publishRealAccount(req, res);
       if (req.method === "POST" && url.pathname === "/api/fot-account") return publishFotAccount(req, res);
+      if (req.method === "POST" && url.pathname === "/api/fot-signal") return publishFotSignal(req, res);
+      if (req.method === "GET" && url.pathname === "/api/fot-signal" && hasBearer(req)) return json(res, 200, { now: new Date().toISOString(), ...opts.db.getFotSignals() });
       if (!allow(req, res, url)) return;
       if (req.method === "GET" && url.pathname === "/api/real-account") return json(res, 200, buildRealView(opts.db.getRealAccount()));
       if (req.method === "GET" && url.pathname === "/api/fot-account") return json(res, 200, opts.db.getFotAccount());
+      if (req.method === "GET" && url.pathname === "/api/fot-signal") return json(res, 200, { now: new Date().toISOString(), ...opts.db.getFotSignals() });
       if (req.method === "GET" && url.pathname === "/api/state") return json(res, 200, buildState(opts.sources));
       if (req.method === "GET" && url.pathname === "/api/stream") return stream(req, res);
       if (req.method === "GET" && url.pathname === "/api/klines") return klines(res, url);
@@ -175,6 +179,29 @@ export async function listenHttp(opts: {
     if (prev.asOf != null && parsed.value.asOf! < prev.asOf) return json(res, 200, { ok: true, ignored: "snapshot mais antigo que o atual", trades: prev.trades.length });
     opts.db.saveFotAccount(parsed.value);
     json(res, 200, { ok: true, trades: parsed.value.trades.length });
+  }
+
+  function hasBearer(req: http.IncomingMessage): boolean {
+    if (!gateHash) return false;
+    const bearer = /^Bearer\s+(.+)$/i.exec(req.headers.authorization ?? "")?.[1]?.trim() ?? null;
+    return queryTokenMatchesHash(bearer, gateHash);
+  }
+
+  /** Sinal das baleias para o robô da FOT. Mesmo Bearer. Id repetido é ignorado. */
+  async function publishFotSignal(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
+    if (!gateHash) return json(res, 403, { error: "publicação desativada: o serviço não tem token de acesso configurado." });
+    if (!hasBearer(req)) return json(res, 401, { error: "acesso negado" });
+    let body: Record<string, unknown>;
+    try {
+      body = await readBody(req, 20_000);
+    } catch (error) {
+      return json(res, 400, { error: error instanceof Error ? error.message : "JSON inválido." });
+    }
+    const parsed = parseFotSignal(body, Date.now());
+    if (!parsed.ok) return json(res, 400, { error: parsed.error });
+    const result = addFotSignal(opts.db.getFotSignals(), parsed.value);
+    if (result.added) opts.db.saveFotSignals(result.store);
+    json(res, 200, { ok: true, added: result.added, id: parsed.value.id, total: result.store.signals.length });
   }
 
   function stream(req: http.IncomingMessage, res: http.ServerResponse): void {

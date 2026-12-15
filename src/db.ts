@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import { DEFAULT_SETTINGS } from "./domain/risk.js";
 import { emptyRealAccount, type RealAccountStore } from "./domain/realAccount.js";
 import { emptyFotAccount, type FotStore } from "./domain/fotAccount.js";
+import { emptyFotSignals, type FotSignalStore } from "./domain/fotSignal.js";
 import type {
   ActivityLine,
   ActivityTag,
@@ -317,6 +318,21 @@ export class DeskDb {
 
   saveFotAccount(store: FotStore): void {
     this.setRaw("fot_account", JSON.stringify(store));
+  }
+
+  getFotSignals(): FotSignalStore {
+    const raw = this.getRaw("fot_signals");
+    if (!raw) return emptyFotSignals();
+    try {
+      const parsed = JSON.parse(raw) as Partial<FotSignalStore>;
+      return { signals: Array.isArray(parsed.signals) ? parsed.signals : [] };
+    } catch {
+      return emptyFotSignals();
+    }
+  }
+
+  saveFotSignals(store: FotSignalStore): void {
+    this.setRaw("fot_signals", JSON.stringify(store));
   }
 
   getLayout(): DeskLayout {
